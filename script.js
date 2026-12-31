@@ -278,7 +278,6 @@
     const paca = document.getElementById('paca');
     const SKALA_MASKI = 10;
     const plytki = new Image();
-    plytki.src = 'img/plytki.jpg';
     let dpr = 1, W = 0, H = 0, gotowe = false, dotknal = false, ostatni = null, demoTrwa = false;
 
     const rysujPlytki = () => {
@@ -345,11 +344,14 @@
     };
 
     const pozycja = (e) => { const r = fugi.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    let palec = false, chowaj = 0;
     const pokazPace = (p, kat) => {
       const st = kat !== undefined ? ((kat - Math.PI / 2) * 180) / Math.PI : 0;
       const k = Math.max(-25, Math.min(25, ((st + 540) % 360) - 180));
       const pw = paca.offsetWidth, ph = paca.offsetHeight;
-      paca.style.transform = `translate(${p.x - pw * 0.5}px, ${p.y - ph * 0.78}px) rotate(${k * 0.4}deg)`;
+      // przy palcu paca jest trochę wyżej, żeby nie chował jej kciuk
+      const dy = palec ? ph * 0.9 : ph * 0.78;
+      paca.style.transform = `translate(${p.x - pw * 0.5}px, ${p.y - dy}px) rotate(${k * 0.4}deg)`;
     };
 
     fugi.addEventListener('pointerdown', (e) => {
@@ -357,6 +359,10 @@
       dotknal = true; demoTrwa = false;
       podp.textContent = 'Tak trzymaj';
       ostatni = pozycja(e);
+      palec = e.pointerType !== 'mouse';
+      clearTimeout(chowaj);
+      fugi.classList.add('paca-widac');
+      pokazPace(ostatni);
       smuga(ostatni, { x: ostatni.x + 1, y: ostatni.y });
     });
     fugi.addEventListener('pointermove', (e) => {
@@ -368,14 +374,20 @@
         if (!ostatni) ostatni = p;
         const kat = smuga(ostatni, p);
         ostatni = p;
-        if (mysz) { fugi.classList.add('paca-widac'); pokazPace(p, kat); }
+        palec = !mysz;
+        fugi.classList.add('paca-widac'); pokazPace(p, kat);
         dotknal = true; demoTrwa = false;
         const t = performance.now();
         if (t - liczCzas > 250) { liczCzas = t; przelicz(); }
       }
     });
-    fugi.addEventListener('pointerleave', () => { ostatni = null; fugi.classList.remove('paca-widac'); przelicz(); });
-    fugi.addEventListener('pointerup', () => { ostatni = null; przelicz(); });
+    fugi.addEventListener('pointerleave', (e) => { ostatni = null; if (e.pointerType === 'mouse') fugi.classList.remove('paca-widac'); przelicz(); });
+    const puscPalec = (e) => {
+      ostatni = null; przelicz();
+      if (e.pointerType !== 'mouse') { clearTimeout(chowaj); chowaj = setTimeout(() => fugi.classList.remove('paca-widac'), 700); }
+    };
+    fugi.addEventListener('pointerup', puscPalec);
+    fugi.addEventListener('pointercancel', puscPalec);
 
     document.getElementById('fugi-reset').addEventListener('click', () => {
       gotowe = false; fugi.classList.remove('gotowe');
@@ -407,7 +419,10 @@
     const startPodp = window.matchMedia('(pointer: coarse)').matches ? 'Przesuń palcem w bok po ścianie' : 'Przesuń myszką po ścianie';
     podp.textContent = startPodp;
     rysujPlytki();
-    plytki.addEventListener('load', () => { if (!gotowe && proc.textContent === '100') rysujPlytki(); });
+    plytki.addEventListener('load', () => { if (!gotowe && !dotknal && !demoTrwa) rysujPlytki(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((wpisy, o) => wpisy.forEach((w) => { if (w.isIntersecting) { plytki.src = 'img/plytki.webp'; o.disconnect(); } }), { rootMargin: '900px 0px' }).observe(fugi);
+    } else plytki.src = 'img/plytki.webp';
     let szer = window.innerWidth;
     window.addEventListener('resize', () => { if (window.innerWidth !== szer && !gotowe) { szer = window.innerWidth; rysujPlytki(); proc.textContent = '100'; } });
     if ('IntersectionObserver' in window) {

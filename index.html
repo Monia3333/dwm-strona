@@ -14,8 +14,9 @@
   <meta property="og:image" content="https://dwm.szczecin.pl/img/film-plakat.jpg">
   <meta name="theme-color" content="#1C1C1C">
   <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preload" as="image" href="img/film-plakat.webp" fetchpriority="high">
   <link rel="stylesheet" href="fonts.css?v=3">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
   {
@@ -52,7 +53,7 @@
       <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="l1" d="M3 9h22"/><path class="l2" d="M3 19h22"/></svg>
     </button>
     <p class="gora-lewo">Szczecin i okolice</p>
-    <a class="logo" href="index.html"><img src="img/logo-biale.png" alt="DWM Daniel Szcześniak, strona główna" width="640" height="208"></a>
+    <a class="logo" href="index.html"><img decoding="async" src="img/logo-biale.webp" alt="DWM Daniel Szcześniak, strona główna" width="640" height="208"></a>
     <div class="gora-prawo">
       <a class="tel" href="tel:+48506902206" aria-label="Zadzwoń: 506 902 206"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>506 902 206</span></a>
     </div>
@@ -70,7 +71,7 @@
   <!-- FILM NA PIERWSZYM EKRANIE -->
   <section class="hero" aria-label="Wprowadzenie">
     <div class="hero-tlo">
-      <video id="film" src="img/film.mp4" poster="img/film-plakat.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <video id="film" poster="img/film-plakat.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="img/film-mobile.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/film.mp4" type="video/mp4"></video>
     </div>
     <div class="hero-tekst">
       <h1 class="hero-nad">Mikrocement, tynki dekoracyjne i żywice w Szczecinie</h1>
@@ -95,7 +96,7 @@
         <p class="szary">Mikrocement to cienka powłoka mineralna, która zamienia podłogę, ściany, schody i blaty w jedną gładką płaszczyznę. Bez łączeń, bez progów, bez miejsc, w których zbiera się brud. Kładziemy go w domach, mieszkaniach i lokalach w Szczecinie i okolicy.</p>
         <p class="szary">Pasuje do minimalistycznego apartamentu, loftu i klasycznego domu. Dobieramy odcień i wykończenie tak, żeby wnętrze wyglądało spokojnie i drogo.</p>
       </div>
-      <div class="foto odkryj" style="aspect-ratio:4/3"><img src="img/portfolio/podlogi-18.jpg" alt="Ciągła podłoga z mikrocementu bez progów w lokalu" width="1600" height="1200"></div>
+      <div class="foto odkryj" style="aspect-ratio:4/3"><img decoding="async" src="img/portfolio/podlogi-18.webp" srcset="img/portfolio/podlogi-18-m.webp 720w, img/portfolio/podlogi-18.webp 1600w" sizes="(max-width: 760px) 90vw, 45vw" alt="Ciągła podłoga z mikrocementu bez progów w lokalu" width="1600" height="1200" loading="lazy"></div>
     </div>
   </section>
 
@@ -153,7 +154,7 @@
         <button type="button" class="btn" id="fugi-reset">Jeszcze raz</button>
       </div>
     </div>
-    <img class="paca" id="paca" src="img/paca.png?v=3" alt="" width="611" height="277" aria-hidden="true">
+    <img decoding="async" class="paca" id="paca" src="img/paca.webp" alt="" width="611" height="277" aria-hidden="true">
   </section>
 
   <!-- LICZBY -->
@@ -182,13 +183,13 @@
         </div>
       </div>
       <div class="tor" id="tor" tabindex="0" aria-label="Zdjęcia realizacji, przewiń strzałkami">
-        <figure><div class="foto"><img src="img/portfolio/sciany-22-m.jpg" alt="Apartament ze ścianą z mikrocementu" width="720" height="540" loading="lazy"></div><figcaption>Ściana w apartamencie</figcaption></figure>
-        <figure><div class="foto"><img src="img/portfolio/podlogi-17-m.jpg" alt="Podłoga z mikrocementu w lokalu usługowym" width="540" height="720" loading="lazy"></div><figcaption>Podłoga w lokalu</figcaption></figure>
-        <figure><div class="foto"><img src="img/portfolio/sciany-25-m.jpg" alt="Ciemna ściana i czarne schody z mikrocementu" width="720" height="540" loading="lazy"></div><figcaption>Ściana i schody w domu</figcaption></figure>
-        <figure><div class="foto"><img src="img/portfolio/lazienki-05-m.jpg" alt="Toaleta z grafitowym mikrocementem na ścianach" width="540" height="720" loading="lazy"></div><figcaption>Grafitowy mikrocement w toalecie</figcaption></figure>
-        <figure><div class="foto"><img src="img/portfolio/schody-11-m.jpg" alt="Czarne schody przy kamiennej ścianie" width="540" height="720" loading="lazy"></div><figcaption>Czarne schody</figcaption></figure>
-        <figure><div class="foto"><img src="img/portfolio/sciany-27-m.jpg" alt="Kuchnia z blatem i ścianą z mikrocementu" width="720" height="540" loading="lazy"></div><figcaption>Kuchnia: blat i ściana</figcaption></figure>
-        <figure><div class="foto"><img src="img/portfolio/lazienki-02-m.jpg" alt="Łazienka z mikrocementu" width="540" height="720" loading="lazy"></div><figcaption>Łazienka</figcaption></figure>
+        <figure><div class="foto"><img decoding="async" src="img/portfolio/sciany-22-m.webp" alt="Apartament ze ścianą z mikrocementu" width="720" height="540" loading="lazy"></div><figcaption>Ściana w apartamencie</figcaption></figure>
+        <figure><div class="foto"><img decoding="async" src="img/portfolio/podlogi-17-m.webp" alt="Podłoga z mikrocementu w lokalu usługowym" width="540" height="720" loading="lazy"></div><figcaption>Podłoga w lokalu</figcaption></figure>
+        <figure><div class="foto"><img decoding="async" src="img/portfolio/sciany-25-m.webp" alt="Ciemna ściana i czarne schody z mikrocementu" width="720" height="540" loading="lazy"></div><figcaption>Ściana i schody w domu</figcaption></figure>
+        <figure><div class="foto"><img decoding="async" src="img/portfolio/lazienki-05-m.webp" alt="Toaleta z grafitowym mikrocementem na ścianach" width="540" height="720" loading="lazy"></div><figcaption>Grafitowy mikrocement w toalecie</figcaption></figure>
+        <figure><div class="foto"><img decoding="async" src="img/portfolio/schody-11-m.webp" alt="Czarne schody przy kamiennej ścianie" width="540" height="720" loading="lazy"></div><figcaption>Czarne schody</figcaption></figure>
+        <figure><div class="foto"><img decoding="async" src="img/portfolio/sciany-27-m.webp" alt="Kuchnia z blatem i ścianą z mikrocementu" width="720" height="540" loading="lazy"></div><figcaption>Kuchnia: blat i ściana</figcaption></figure>
+        <figure><div class="foto"><img decoding="async" src="img/portfolio/lazienki-02-m.webp" alt="Łazienka z mikrocementu" width="540" height="720" loading="lazy"></div><figcaption>Łazienka</figcaption></figure>
         <figure><a class="wiecej" href="portfolio.html"><span>Zobacz całe portfolio</span><span class="btn btn-obrys">Portfolio</span></a></figure>
       </div>
       <div class="postep" aria-hidden="true"><span id="postep"></span></div>
@@ -208,15 +209,15 @@
     <div class="wrap">
       <h2 class="w slowa-sekcja" style="margin-bottom:clamp(50px,6vw,80px)">Dlaczego klienci wybierają mikrocement</h2>
       <div class="wiersz dwa odwr">
-        <div class="foto par odkryj"><img src="img/portfolio/sciany-26.jpg" alt="Szara ściana z mikrocementu w mieszkaniu" width="1600" height="1200" loading="lazy"></div>
+        <div class="foto par odkryj"><img decoding="async" src="img/portfolio/sciany-26.webp" alt="Szara ściana z mikrocementu w mieszkaniu" width="1600" height="1200" loading="lazy"></div>
         <div class="tekst"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z M3 13l9 5 9-5 M3 17.5l9 5 9-5"/></svg><h3 class="w">Kilka milimetrów zamiast kucia</h3><p class="szary">Warstwa ma zaledwie kilka milimetrów, więc zwykle nie podnosi poziomu podłogi. Na stabilne płytki kładziemy mikrocement bez skuwania: mniej pyłu, krótszy remont.</p></div>
       </div>
       <div class="wiersz dwa">
         <div class="tekst"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg><h3 class="w">Bez fug, bez przerw</h3><p class="szary">Ściany, podłoga i prysznic mogą być jedną płaszczyzną. Nie ma szczelin, które szarzeją, ani silikonu, który czernieje. Do sprzątania wystarczy mop.</p></div>
-        <div class="foto par odkryj"><img src="img/portfolio/lazienki-05.jpg" alt="Grafitowy mikrocement na ścianach toalety" width="1200" height="1600" loading="lazy"></div>
+        <div class="foto par odkryj"><img decoding="async" src="img/portfolio/lazienki-05.webp" alt="Grafitowy mikrocement na ścianach toalety" width="1200" height="1600" loading="lazy"></div>
       </div>
       <div class="wiersz dwa odwr">
-        <div class="foto par odkryj"><img src="img/portfolio/schody-09.jpg" alt="Proste schody z szarego mikrocementu" width="1200" height="1600" loading="lazy"></div>
+        <div class="foto par odkryj"><img decoding="async" src="img/portfolio/schody-09.webp" alt="Proste schody z szarego mikrocementu" width="1200" height="1600" loading="lazy"></div>
         <div class="tekst"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z M9 12l2 2 4-4"/></svg><h3 class="w">Trwały na lata</h3><p class="szary">Hydroizolacja pod spodem, impregnat na wierzchu. Dobrze położony mikrocement znosi codzienne życie, także na schodach.</p><p class="szary">Nasz klient pisze w opinii, że jego schody po 6 latach wyglądają jak w dniu odbioru.</p></div>
       </div>
     </div>
@@ -317,7 +318,7 @@
   <!-- O NAS I OPINIE -->
   <section class="sekcja" id="o-nas">
     <div class="wrap dwa">
-      <div class="odkryj"><img class="daniel" src="img/daniel.jpg" alt="Daniel Szcześniak na schodach z mikrocementu, które wykonał" width="1200" height="1600" loading="lazy"></div>
+      <div class="odkryj"><img decoding="async" class="daniel" src="img/daniel.webp" alt="Daniel Szcześniak na schodach z mikrocementu, które wykonał" width="1200" height="1600" loading="lazy"></div>
       <div class="tekst">
         <h2 class="w slowa-sekcja">Każdą realizację prowadzę osobiście</h2>
         <!-- SPRAWDŹ: czy Daniel osobiście jeździ na oględziny -->
@@ -381,6 +382,6 @@
   <a href="https://wa.me/48506902206" target="_blank" rel="noopener">WhatsApp</a>
 </nav>
 
-<script src="script.js?v=3" defer></script>
+<script src="script.js?v=4" defer></script>
 </body>
 </html>
