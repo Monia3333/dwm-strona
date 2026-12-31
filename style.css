@@ -353,9 +353,8 @@ h3 { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.15; }
 .m-mikro { background: url(img/faktura.jpg) center / cover, #B5AFA5; }
 .m-tynk { background: url(img/faktura.jpg) 30% 40% / 260%, #CDBEA6; background-blend-mode: overlay; }
 .m-tynk::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 30% 25%, rgba(255,255,255,.35), transparent 70%); }
-.m-zywica { background: radial-gradient(70% 45% at 30% 20%, rgba(255,255,255,.22), transparent 70%), linear-gradient(165deg, #5C6064, #2E3134 55%, #3E4246); }
-.m-zywica::before { content: ""; position: absolute; left: 12%; right: 12%; top: 58%; height: 1px; background: rgba(255,255,255,.35); box-shadow: 0 10px 0 rgba(255,255,255,.12); }
-.m-metal { background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.06) 1px 3px), linear-gradient(120deg, #6E5627, #C9A85C 32%, #8C6F35 52%, #E2C987 72%, #7A5F2C); }
+.m-zywica { background: url(img/zywica.jpg) center / cover, #707376; }
+.m-metal { background: url(img/plynny-metal.jpg) center / cover, #B08A45; }
 @media (max-width: 1100px) { .uslugi-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .uslugi-gora { grid-template-columns: minmax(0, 1fr); } .material { aspect-ratio: 16 / 9; } }
 @media (max-width: 520px) { .uslugi-lista { grid-template-columns: minmax(0, 1fr); } }
@@ -377,7 +376,7 @@ h3 { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.15; }
 .fugi.gotowe .fugi-final { opacity: 1; visibility: visible; transition: opacity .8s ease .5s, visibility 0s; }
 .fugi-final-t { margin: 0; font-size: clamp(36px, 5vw, 76px); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; max-width: 14ch; }
 .fugi-final .przyciski { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.paca { position: absolute; left: 0; top: 0; width: 110px; pointer-events: none; opacity: 0; transition: opacity .3s; will-change: transform; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+.paca { position: absolute; left: 0; top: 0; width: 180px; height: auto; pointer-events: none; opacity: 0; transition: opacity .3s; will-change: transform; transform-origin: 50% 78%; }
 .fugi.paca-widac .paca { opacity: 1; }
 @media (pointer: fine) { .fugi:not(.gotowe) { cursor: none; } }
-@media (max-width: 600px) { .fugi-tekst { right: var(--edge); max-width: none; } .paca { width: 84px; } }
+@media (max-width: 600px) { .fugi-tekst { right: var(--edge); max-width: none; } .paca { width: 130px; } }

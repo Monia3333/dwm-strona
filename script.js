@@ -277,6 +277,8 @@
     const podp = document.getElementById('fugi-podp');
     const paca = document.getElementById('paca');
     const SKALA_MASKI = 10;
+    const plytki = new Image();
+    plytki.src = 'img/plytki.jpg';
     let dpr = 1, W = 0, H = 0, gotowe = false, dotknal = false, ostatni = null, demoTrwa = false;
 
     const rysujPlytki = () => {
@@ -287,24 +289,13 @@
       maska.width = Math.ceil(W / SKALA_MASKI); maska.height = Math.ceil(H / SKALA_MASKI);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = 'source-over';
-      const bok = W < 600 ? 62 : 96;
-      const fuga = W < 600 ? 3 : 4;
-      ctx.fillStyle = '#8F8A80';
-      ctx.fillRect(0, 0, W, H);
-      let ziarno = 7;
-      const los = () => { ziarno = (ziarno * 16807) % 2147483647; return ziarno / 2147483647; };
-      for (let y = -bok / 3; y < H; y += bok) {
-        for (let x = -bok / 4; x < W; x += bok) {
-          const t = 226 + Math.round(los() * 10 - 5);
-          const g = ctx.createLinearGradient(x, y, x + bok, y + bok);
-          g.addColorStop(0, `rgb(${t + 8},${t + 5},${t - 1})`);
-          g.addColorStop(1, `rgb(${t - 6},${t - 9},${t - 15})`);
-          ctx.fillStyle = g;
-          ctx.fillRect(x + fuga / 2, y + fuga / 2, bok - fuga, bok - fuga);
-          ctx.fillStyle = 'rgba(255,255,255,.35)';
-          ctx.fillRect(x + fuga / 2, y + fuga / 2, bok - fuga, 2);
-          if (los() < 0.18) { ctx.fillStyle = 'rgba(70,64,55,.35)'; ctx.fillRect(x - fuga / 2, y + bok * los(), fuga, bok * 0.5); }
-        }
+      // płytki: realistyczne zdjęcie ściany wypełniające sekcję (jak background-size: cover)
+      if (plytki.complete && plytki.naturalWidth) {
+        const sk = Math.max(W / plytki.naturalWidth, H / plytki.naturalHeight) * (W < 600 ? 0.8 : 1);
+        const iw = plytki.naturalWidth * sk, ih = plytki.naturalHeight * sk;
+        ctx.drawImage(plytki, (W - iw) / 2, (H - ih) / 2, iw, ih);
+      } else {
+        ctx.fillStyle = '#E4E1DB'; ctx.fillRect(0, 0, W, H);
       }
       mctx.globalCompositeOperation = 'source-over';
       mctx.fillStyle = '#000';
@@ -315,9 +306,9 @@
     // ślad pacy: wydłużona, miękka smuga ustawiona w poprzek ruchu
     const stempel = (c, x, y, kat, R) => {
       c.save();
-      c.translate(x, y); c.rotate(kat); c.scale(1, 0.32);
+      c.translate(x, y); c.rotate(kat); c.scale(1, 0.26);
       const g = c.createRadialGradient(0, 0, R * 0.2, 0, 0, R);
-      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.7, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.86, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, Math.PI * 2); c.fill();
       c.restore();
     };
@@ -357,7 +348,8 @@
     const pokazPace = (p, kat) => {
       const st = kat !== undefined ? ((kat - Math.PI / 2) * 180) / Math.PI : 0;
       const k = Math.max(-25, Math.min(25, ((st + 540) % 360) - 180));
-      paca.style.transform = `translate(${p.x - 55}px, ${p.y - 52}px) rotate(${k * 0.4}deg)`;
+      const pw = paca.offsetWidth, ph = paca.offsetHeight;
+      paca.style.transform = `translate(${p.x - pw * 0.5}px, ${p.y - ph * 0.78}px) rotate(${k * 0.4}deg)`;
     };
 
     fugi.addEventListener('pointerdown', (e) => {
@@ -415,6 +407,7 @@
     const startPodp = window.matchMedia('(pointer: coarse)').matches ? 'Przesuń palcem w bok po ścianie' : 'Przesuń myszką po ścianie';
     podp.textContent = startPodp;
     rysujPlytki();
+    plytki.addEventListener('load', () => { if (!gotowe && proc.textContent === '100') rysujPlytki(); });
     let szer = window.innerWidth;
     window.addEventListener('resize', () => { if (window.innerWidth !== szer && !gotowe) { szer = window.innerWidth; rysujPlytki(); proc.textContent = '100'; } });
     if ('IntersectionObserver' in window) {
