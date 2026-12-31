@@ -472,7 +472,7 @@
   filtry.forEach((b) => b.addEventListener('click', () => {
     filtry.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const k = b.dataset.kat;
-    zdjecia.forEach((f) => { f.hidden = k !== 'wszystkie' && f.dataset.kat !== k; });
+    zdjecia.forEach((f) => { f.hidden = k !== 'wszystkie' && !f.dataset.kat.split(' ').includes(k); });
   }));
 
   // Portfolio: powiększenie zdjęć
