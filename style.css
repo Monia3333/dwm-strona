@@ -353,8 +353,8 @@ h3 { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.15; }
 .m-mikro { background: url(img/faktura.webp) center / cover, #B5AFA5; }
 .m-tynk { background: url(img/faktura.webp) 30% 40% / 260%, #CDBEA6; background-blend-mode: overlay; }
 .m-tynk::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 30% 25%, rgba(255,255,255,.35), transparent 70%); }
-.m-zywica { background: url(img/zywica.webp) center / cover, #707376; }
-.m-metal { background: url(img/plynny-metal.webp) 50% 20% / cover, #B08A45; }
+.m-zywica { background: url(img/zywica.webp?v=2) center / cover, #707376; }
+.m-metal { background: url(img/plynny-metal.webp?v=2) 50% 20% / cover, #B08A45; }
 @media (max-width: 1100px) { .uslugi-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .uslugi-gora { grid-template-columns: minmax(0, 1fr); } .material { aspect-ratio: 16 / 9; } }
 @media (max-width: 520px) { .uslugi-lista { grid-template-columns: minmax(0, 1fr); } }
